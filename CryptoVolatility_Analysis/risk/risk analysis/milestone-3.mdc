@@ -1,0 +1,82 @@
+---
+description: Milestone 3 – Visualization dashboard requirements (crypto risk & volatility)
+alwaysApply: false
+globs: pages/Dashboard.py
+---
+
+# Milestone 3 – Visualization Dashboard
+
+Use this rule whenever working on the main visualization dashboard (Milestone 3).
+
+## Data Requirements
+
+- **Input dataset**: Use the already processed crypto data from previous milestones (e.g. `cleaned_prices.csv`, `processed_returns.csv`, `rolling_volatility.csv`, `risk_metrics_table.csv`) or the equivalent unified dataset (e.g. `crypto_processed.csv` if added later).
+- **Mandatory columns (conceptually)**:
+  - `Date`: trading date, use as x‑axis for time-series
+  - `Close Price`: daily close price for each cryptocurrency
+  - `Returns`: daily return
+  - `Volatility`: risk measure (e.g. rolling standard deviation, annualised %)
+  - `Sharpe Ratio`: risk‑adjusted return
+  - `Crypto Name` / symbol (BTC, ETH, SOL, ADA, DOGE, etc.)
+- If any of these columns are missing in a specific file, derive them from the available processed data instead of going back to raw APIs.
+
+## Core Visualizations
+
+Always ensure the dashboard supports these plots:
+
+- **Price Trend Graph (Time Series)**
+  - X‑axis → `Date`
+  - Y‑axis → `Close Price`
+  - **Line chart** with multiple cryptocurrencies on the same graph
+  - Use this to show market uptrend/downtrend and sudden price spikes or crashes.
+
+- **Volatility Trend Graph (Time Series)**
+  - X‑axis → `Date`
+  - Y‑axis → `Volatility`
+  - **Line chart** with multiple cryptocurrencies
+  - Interpretation:
+    - High volatility → high risk
+    - Low volatility → more stable asset
+  - Emphasise: “Price tells growth, volatility tells risk.”
+
+- **Risk–Return Scatter Plot**
+  - X‑axis → Volatility (risk, typically annualised %)
+  - Y‑axis → Average Returns (e.g. annualised or over selected period)
+  - Each point → one cryptocurrency
+  - Use different colours for each cryptocurrency.
+  - Add labels/legend and encourage interpretation:
+    - Low risk + High return → best investment
+    - High risk + Low return → worst asset
+    - High risk + High return → speculative
+    - Low risk + Low return → stable/defensive.
+
+## Dashboard Layout & Interactivity
+
+- Build the dashboard with **Streamlit (preferred)** or Dash; for this project treat Streamlit as the default.
+- Provide **one main dashboard screen** with:
+  - Crypto selection (dropdown or multiselect, must support 2+ coins)
+  - Date range selector (start/end date)
+  - Auto‑updating charts when filters change.
+- Make the UI:
+  - Dark, modern theme similar to the provided reference image
+  - Clear titles: “Price & Volatility Trends”, “Risk–Return Analysis”, etc.
+  - Clean legends and axis labels for all charts.
+
+## KPI Metrics
+
+- On the dashboard, show a compact **KPI section** with at least:
+  - Average Volatility (over selected coins/date range)
+  - Average Return
+  - Average Sharpe Ratio
+  - Overall qualitative **Risk Level** (Low / Medium / High) derived from volatility bands.
+- KPIs should update when the user changes crypto selection or date range.
+
+## Expected Output Behavior
+
+- The “final” Milestone 3 output should include:
+  - Working visualization code that runs inside the existing Streamlit app.
+  - A single, cohesive dashboard screen (not separate disconnected pages) for Milestone 3.
+  - Interactive filters for **date** and **crypto**.
+  - All three core visualizations (price trend, volatility trend, risk–return scatter) and KPI cards present.
+  - Ready for screenshot or screen‑recording without additional coding.
+
